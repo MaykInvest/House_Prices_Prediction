@@ -1,8 +1,9 @@
 # 🏠 House Price Prediction
-### End-to-End Regression Pipeline — Seattle Area, Washington
+### End-to-End Regression Pipeline + Streamlit App — Seattle Area, Washington
 
 ![Python](https://img.shields.io/badge/Python-3.13+-blue)
 ![Sklearn](https://img.shields.io/badge/Scikit--learn-1.9-orange)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
 ![Status](https://img.shields.io/badge/Status-Complete-green)
 
 ---
@@ -17,8 +18,120 @@ This project demonstrates production-ready data science practices: leakage-free
 pipelines, deliberate feature engineering, multi-model comparison, a log-price
 target, model explanation with SHAP, and honest evaluation on unseen data.
 
-It also includes a **Streamlit web app** where anyone can enter a house's details
-and get a predicted price (see **Open the App** below).
+It also includes a **Streamlit web app**: enter a house's details in a form and
+get its predicted price. See **🚀 Getting Started** below to run it on your computer.
+
+---
+
+## 🚀 Getting Started — Run the App
+
+### What you need
+
+- **Python 3.13 or newer** — download it from [python.org](https://www.python.org/downloads/).
+  On Windows, tick **"Add Python to PATH"** during installation.
+- **Git** — download it from [git-scm.com](https://git-scm.com/downloads)
+  (or download the project as a ZIP from GitHub: **Code → Download ZIP**).
+
+To check both are installed, open a terminal (on Windows: **PowerShell**) and run:
+
+```bash
+python --version
+git --version
+```
+
+### Step 1 — Download the project
+
+```bash
+git clone https://github.com/MaykInvest/House_Prices_Prediction.git
+cd House_Prices_Prediction
+```
+
+All the next commands must be run **inside this `House_Prices_Prediction` folder**.
+
+### Step 2 — Create a virtual environment
+
+A virtual environment keeps this project's libraries separate from the rest of your computer.
+
+```bash
+python -m venv .venv
+```
+
+Then activate it:
+
+| System | Command |
+|---|---|
+| Windows (PowerShell) | `.venv\Scripts\Activate.ps1` |
+| Windows (Command Prompt) | `.venv\Scripts\activate.bat` |
+| macOS / Linux | `source .venv/bin/activate` |
+
+When it is active, your terminal line starts with **`(.venv)`**.
+
+### Step 3 — Install the libraries
+
+```bash
+pip install -r requirements.txt
+```
+
+This installs everything the app and the notebook need, including Streamlit,
+scikit-learn and LightGBM, in the exact versions the model was saved with.
+It can take a few minutes the first time.
+
+### Step 4 — Start the app
+
+```bash
+streamlit run app.py
+```
+
+Your browser opens the app at **http://localhost:8501**. If it doesn't open by
+itself, copy that address into your browser.
+
+> The first time, Streamlit may ask for your email in the terminal. It's optional:
+> just press **Enter** to skip it.
+
+### Step 5 — Use the app
+
+1. Choose the **city**, then a **ZIP code** from that city.
+2. Fill in the house's details: bedrooms, bathrooms, floors, above-ground area,
+   basement, lot size, year built and year renovated (`0` if never renovated).
+3. Set the **view** and **condition** sliders, and tick **Waterfront** if it applies.
+4. Click **Predict price**.
+
+The app calculates `house_age`, `was_renovated` and `years_since_update` exactly
+like the notebook, then shows the predicted price.
+
+> Prices are in **2014 dollars**, because the model was trained on 2014 sales.
+> On unseen houses, the model is off by about **$94k (16%)** on average.
+
+### Step 6 — Stop the app
+
+Go back to the terminal and press **`Ctrl + C`**.
+
+To start it again later, open a terminal in the project folder, activate the
+virtual environment (Step 2, activation only) and run `streamlit run app.py`.
+
+### Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| `streamlit` is not recognized | The virtual environment isn't active: repeat the activation in Step 2. Or run `python -m streamlit run app.py`. |
+| PowerShell says running scripts is disabled when activating | Use the Command Prompt instead (`.venv\Scripts\activate.bat`), or skip activation and run `.venv\Scripts\python -m streamlit run app.py`. |
+| `FileNotFoundError: house_price_model.pkl` or `locations.csv` | You're not in the project folder. `cd` into `House_Prices_Prediction` and run the command again. |
+| Error while loading the model | The library versions differ from the ones the model was saved with. Run `pip install -r requirements.txt` again inside the virtual environment. |
+| Port 8501 is already in use | Another app is running. Stop it, or run `streamlit run app.py --server.port 8502`. |
+
+---
+
+## 📓 Run the Notebook (optional)
+
+To see or re-run the whole analysis, with the virtual environment active:
+
+```bash
+jupyter lab project.ipynb
+```
+
+The dataset is downloaded automatically by `kagglehub` when the notebook runs.
+Running the notebook from top to bottom also re-creates `house_price_model.pkl`,
+`locations.csv` and `House_Prices_Report.html`.
 
 ---
 
@@ -160,109 +273,13 @@ About 3,300 training houses, covering only three months of 2014.
 **4. Feature engineering is outside the saved pipeline**
 New houses must have `house_age`, `was_renovated` and `years_since_update`
 calculated before calling `.predict()`. The Streamlit app does this for you;
-in your own code, see the example below.
+in your own code, see **Use the Model in Python** below.
 
 ---
 
-## 🖥️ Open the App
+## 🔮 Use the Model in Python
 
-The Streamlit app (`app.py`) lets you enter a house's details and get a predicted price.
-
-**What it does**
-- Pick the **city**, then a **ZIP code** from that city (the list comes from `locations.csv`)
-- Enter bedrooms, bathrooms, floors, area, lot size, year built and year renovated
-- Set the view, the condition and whether the house is on the waterfront
-- Click **Predict price**: the app calculates `house_age`, `was_renovated` and
-  `years_since_update` exactly like the notebook, then shows the predicted price
-
-Prices are in **2014 dollars**, because the model was trained on 2014 sales.
-
-**How to open it**
-
-1. Follow steps 1–3 of **How to Run** below (clone, virtual environment, install the requirements).
-2. Install Streamlit, if it isn't installed yet:
-   ```bash
-   pip install streamlit
-   ```
-3. Make sure `house_price_model.pkl` and `locations.csv` are in the project folder.
-   Both are in the repository; running the notebook creates them again.
-4. Start the app from the project folder:
-   ```bash
-   streamlit run app.py
-   ```
-5. Your browser opens the app at **http://localhost:8501**. If it doesn't, open that address yourself.
-6. To stop the app, press `Ctrl + C` in the terminal.
-
----
-
-## 🚀 Next Steps
-
-- Publish the app on Streamlit Community Cloud so it has a public link
-- Show a SHAP chart in the app explaining each prediction
-- Move the feature engineering into the pipeline so the model takes raw columns
-- Add geospatial features — distance to city center, school district ratings
-- Collect more data, especially for expensive homes
-- Add a FastAPI endpoint for other programs to request predictions
-
----
-
-## 🛠️ Tech Stack
-
-| Tool | Version | Purpose |
-|---|---|---|
-| Python | 3.13+ | Core language |
-| Pandas | 3.1 | Data manipulation |
-| Scikit-learn | 1.9 | Modeling & pipelines |
-| XGBoost | 3.4 | Gradient boosting |
-| LightGBM | 4.7 | Gradient boosting |
-| SHAP | 0.54 | Model explanation |
-| Sweetviz | 2.3 | EDA report |
-| Matplotlib/Seaborn | — | Visualization |
-| Joblib | — | Model export |
-| Streamlit | — | Web app |
-
----
-
-## 📁 Project Structure
-
-```
-House_Prices_Prediction/
-│
-├── project.ipynb              # Main notebook — full pipeline
-├── app.py                     # Streamlit web app
-├── house_price_model.pkl      # Exported pipeline (preprocessing + tuned LightGBM)
-├── locations.csv              # Valid city / ZIP code pairs for the app's dropdowns
-├── House_Prices_Report.html   # Sweetviz EDA report (cleaned dataset)
-├── requirements.txt
-├── LICENSE
-└── README.md
-```
-
-The dataset is downloaded automatically by `kagglehub` when the notebook runs.
-
----
-
-## ▶️ How to Run
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/MaykInvest/House_Prices_Prediction.git
-cd House_Prices_Prediction
-
-# 2. Create virtual environment
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run the notebook
-jupyter lab project.ipynb
-```
-
----
-
-## 🔮 Inference — Predict on New Data
+Without the app, you can load the saved pipeline and predict directly:
 
 ```python
 import joblib
@@ -283,22 +300,72 @@ new_house = pd.DataFrame([{
     'condition'       : 3,
     'sqft_above'      : 1800,
     'sqft_basement'   : 0,
+    'city'            : 'Seattle',
+    'statezip'        : 'WA 98101',
     'house_age'       : 25,
     'was_renovated'   : 0,
     'years_since_update': 25,
-    'city'            : 'Seattle',
-    'statezip'        : 'WA 98101'
 }])
 
 predicted_price = model.predict(new_house)[0]
 print(f"Predicted price: ${predicted_price:,.0f}")
 ```
 
+> Keep the columns in this order: it is the order the model was trained with.
+
+---
+
+## 🛠️ Tech Stack
+
+| Tool | Version | Purpose |
+|---|---|---|
+| Python | 3.13+ | Core language |
+| Pandas | 3.1 | Data manipulation |
+| Scikit-learn | 1.9 | Modeling & pipelines |
+| XGBoost | 3.4 | Gradient boosting |
+| LightGBM | 4.7 | Gradient boosting |
+| SHAP | 0.54 | Model explanation |
+| Sweetviz | 2.3 | EDA report |
+| Matplotlib/Seaborn | — | Visualization |
+| Joblib | — | Model export |
+| Streamlit | 1.66 | Web app |
+
+---
+
+## 📁 Project Structure
+
+```
+House_Prices_Prediction/
+│
+├── app.py                     # Streamlit web app
+├── project.ipynb              # Main notebook — full pipeline
+├── house_price_model.pkl      # Exported pipeline (preprocessing + tuned LightGBM), used by the app
+├── locations.csv              # Valid city / ZIP code pairs for the app's dropdowns
+├── House_Prices_Report.html   # Sweetviz EDA report (cleaned dataset)
+├── requirements.txt           # Libraries and versions
+├── LICENSE
+└── README.md
+```
+
+---
+
+## 🚀 Next Steps
+
+- Publish the app on Streamlit Community Cloud so it has a public link
+- Show a SHAP chart in the app explaining each prediction
+- Move the feature engineering into the pipeline so the model takes raw columns
+- Add geospatial features — distance to city center, school district ratings
+- Collect more data, especially for expensive homes
+- Add a FastAPI endpoint for other programs to request predictions
+
 ---
 
 ## 📝 Changelog
 
 **Latest update**
+- 📝 README: new **Getting Started** guide to install and run the app step by step (Windows, macOS and Linux), with troubleshooting
+
+**Previous update**
 - ✨ **Added a Streamlit web app** (`app.py`) to predict a house's price from a form
 - ✨ Added `locations.csv` (valid city / ZIP code pairs), exported by the notebook for the app
 - 🔧 Hyperparameter tuning now optimizes **CV MAE**, the same metric used to choose the winning model
@@ -307,7 +374,6 @@ print(f"Predicted price: ${predicted_price:,.0f}")
 - 📝 Notebook text fixed to match the code (when the cleaning runs, old tuning numbers, typos)
 - 📝 Notebook re-run from top to bottom in a fresh kernel
 - 📝 README rewritten to match the current project
-- 🛠️ `requirements.txt` converted from UTF-16 to UTF-8 so `pip install -r` works
 
 ---
 
