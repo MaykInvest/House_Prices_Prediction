@@ -203,7 +203,7 @@ Raw columns (`yr_built`, `yr_renovated`, `date`) are dropped after derivation, a
 | Model | CV MAE | CV RMSE | CV R² |
 |---|---|---|---|
 | **LightGBM 🏆 Winner** | **$92,761** | **$180,091** | **0.750** |
-| Ridge | $95,218 | $190,483 | 0.721 |
+| Ridge | $95,217 | $190,493 | 0.721 |
 | Random Forest | $96,061 | $181,349 | 0.746 |
 | XGBoost | $97,085 | $192,917 | 0.713 |
 | Baseline (DummyRegressor) | $228,721 | $367,641 | -0.048 |
