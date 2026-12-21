@@ -6,6 +6,12 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
 ![Status](https://img.shields.io/badge/Status-Complete-green)
 
+--- 
+
+**🌐 Try the app online:** https://house-prices-seattle.streamlit.app
+
+**created with**: https://share.streamlit.io/ 
+
 ---
 
 ## 📋 Project Overview
