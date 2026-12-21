@@ -100,7 +100,7 @@ The app calculates `house_age`, `was_renovated` and `years_since_update` exactly
 like the notebook, then shows the predicted price.
 
 > Prices are in **2014 dollars**, because the model was trained on 2014 sales.
-> On unseen houses, the model is off by about **$94k (16%)** on average.
+> On unseen houses, the model is off by about **$91k (16%)** on average.
 
 ### Step 6 — Stop the app
 
@@ -218,7 +218,7 @@ price is explained by size, condition and location.
 
 | Tool | Parameters tuned | Best parameters | Result |
 |---|---|---|---|
-| `GridSearchCV` (5-fold, CV MAE) | `n_estimators`, `learning_rate`, `num_leaves` | `n_estimators=300`, `learning_rate=0.06`, `num_leaves=7` | CV MAE $90,427 · CV RMSE $171,985 |
+| `GridSearchCV` (5-fold, CV MAE) | `n_estimators`, `learning_rate`, `num_leaves` | `n_estimators=600`, `learning_rate=0.1`, `num_leaves=3` | CV MAE $90,215 · CV RMSE $171,130 |
 
 ---
 
@@ -228,14 +228,14 @@ Evaluated once on **817 unseen test houses**:
 
 | Metric | Test Set |
 |---|---|
-| **MAE** | $93,890 |
-| **RMSE** | $209,129 |
-| **R²** | 0.732 |
-| **MAPE** | 16.4% |
+| **MAE** | $90,523 |
+| **RMSE** | $197,220 |
+| **R²** | 0.762 |
+| **MAPE** | 16.2% |
 
-- 73% of predictions are within 20% of the real price, 44% within 10%.
-- The test RMSE is 21.6% above the CV RMSE, but almost all of that gap comes from
-  **one $7.06M house** predicted at $3.08M. Without it, the test RMSE is $156,133,
+- 74% of predictions are within 20% of the real price, 44% within 10%.
+- The test RMSE is 15.2% above the CV RMSE, but almost all of that gap comes from
+  **one $7.06M house** predicted at $3.30M. Without it, the test RMSE is $147,097,
   below the CV RMSE.
 
 ---
@@ -246,11 +246,11 @@ Typical size of each feature's effect on the predicted price:
 
 | Feature | Typical effect |
 |---|---|
-| `statezip` (ZIP code) | ~30% |
+| `statezip` (ZIP code) | ~29% |
 | `sqft_living` | ~20% |
-| `city` | ~8% |
-| `sqft_above` | ~4.5% |
-| `view` | ~3.3% |
+| `city` | ~9% |
+| `sqft_above` | ~4% |
+| `view` | ~3% |
 
 **Location and size drive the price.** Age, renovation history and the number of
 bedrooms matter much less.
