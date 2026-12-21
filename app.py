@@ -73,4 +73,7 @@ if st.button("Predict price", type="primary"):
 
     price = model.predict(house)[0]
     st.metric("Predicted price", f"${price:,.0f}")
-    st.caption("On unseen houses the model is off by about $94k (16%) on average.")
+    st.caption(f"Likely range: ${price * 0.84:,.0f} – ${price * 1.16:,.0f} (the model is off by about 16% on average)")
+
+    if sqft_above + sqft_basement > 5000:
+        st.warning("Very large houses are rare in the data, so this price is probably too low.")
