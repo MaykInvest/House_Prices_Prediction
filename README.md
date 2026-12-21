@@ -160,7 +160,7 @@ location, and condition — using only information available at the time of list
 | Step | Description |
 |---|---|
 | 1 | Load the data with `kagglehub` and inspect its structure |
-| 2 | Structural cleaning — column sanitization, duplicates, missing-value check |
+| 2 | Structural cleaning — duplicates, missing-value check |
 | 3 | Remove data-entry errors with fixed per-row rules — $0 prices and impossible price per sq ft (below $50 or above $1,500) |
 | 4 | Feature engineering — `house_age`, `was_renovated`, `years_since_update` |
 | 5 | Exploratory Data Analysis — Sweetviz report on the cleaned dataset |

@@ -52,11 +52,15 @@ if st.button("Predict price", type="primary"):
         st.error("The renovation year can't be before the year the house was built.")
         st.stop()
 
-    # Same feature engineering as the notebook (it is not inside the saved pipeline)
+    # Same three features as the notebook (they are not inside the saved pipeline)
+    sqft_living = sqft_above + sqft_basement
+    renovated   = yr_renovated > 0
+    last_update = yr_renovated if renovated else yr_built
+
     house = pd.DataFrame([{
         'bedrooms':           bedrooms,
         'bathrooms':          bathrooms,
-        'sqft_living':        sqft_above + sqft_basement,
+        'sqft_living':        sqft_living,
         'sqft_lot':           sqft_lot,
         'floors':             floors,
         'waterfront':         int(waterfront),
@@ -67,13 +71,13 @@ if st.button("Predict price", type="primary"):
         'city':               city,
         'statezip':           statezip,
         'house_age':          SALE_YEAR - yr_built,
-        'was_renovated':      int(yr_renovated > 0),
-        'years_since_update': SALE_YEAR - (yr_renovated if yr_renovated > 0 else yr_built),
+        'was_renovated':      int(renovated),
+        'years_since_update': SALE_YEAR - last_update,
     }])
 
     price = model.predict(house)[0]
     st.metric("Predicted price", f"${price:,.0f}")
     st.caption(f"Likely range: ${price * 0.84:,.0f} – ${price * 1.16:,.0f} (the model is off by about 16% on average)")
 
-    if sqft_above + sqft_basement > 5000:
+    if sqft_living > 5000:
         st.warning("Very large houses are rare in the data, so this price is probably too low.")
